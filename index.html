@@ -46,20 +46,17 @@ const conclusionEl = document.getElementById("conclusion");
 const contentEl = document.getElementById("content");
 
 async function listDays() {
-  const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/`);
+  const res = await fetch("index.json", { cache: "no-cache" });
   if (!res.ok) throw new Error("list " + res.status);
-  const items = await res.json();
-  return items
-    .map(i => i.name)
-    .filter(n => /^\d{4}-\d{2}-\d{2}-[0-9a-f]{12}\.md$/.test(n))
-    .sort().reverse();
+  const idx = await res.json();
+  return idx.dates.map(e => e.file);
 }
 
 async function show(file) {
   statusEl.textContent = "載入中…";
   conclusionEl.textContent = "";
   contentEl.innerHTML = "";
-  const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${file}`);
+  const res = await fetch(file, { cache: "no-cache" });
   if (!res.ok) throw new Error("file " + res.status);
   const text = await res.text();
   const lines = text.split("\n");
