@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <title>FB／脆每日整理</title>
 <style>
   :root { color-scheme: light dark; --border: #8884; --muted: #888; }
@@ -11,7 +12,7 @@
   header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
   header h1 { font-size: 20px; margin: 0; }
   header p { margin: 0; color: var(--muted); font-size: 14px; }
-  main { padding: 16px 20px 40px; width: 100%; }
+  main { padding: 16px 20px 40px; width: 100%; max-width: 1680px; margin: 0 auto; }
   nav#days { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   nav#days a { padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: inherit; font-size: 14px; }
   nav#days a.active { font-weight: 700; border-color: currentColor; }
@@ -22,8 +23,12 @@
   #status { color: var(--muted); }
   @media (max-width: 720px) {
     main, header { padding-left: 12px; padding-right: 12px; }
-    table { font-size: 13px; }
-    th, td { padding: 4px 5px; }
+    table, tbody, tr, td { display: block; }
+    thead { display: none; }
+    tr { border: 1px solid var(--border); margin-bottom: 10px; padding: 4px 0; }
+    td { border: none; padding: 3px 10px; }
+    td:nth-child(1), td:nth-child(2) { display: inline-block; color: var(--muted); font-size: 13px; padding-right: 0; }
+    td:nth-child(3) { font-weight: 700; }
   }
 </style>
 </head>
@@ -68,6 +73,7 @@ async function show(file) {
   document.title = title || "FB／脆每日整理";
   conclusionEl.textContent = conclusion;
   contentEl.innerHTML = tableStart >= 0 ? text.slice(tableStart) : "";
+  for (const a of contentEl.querySelectorAll("a")) { a.target = "_blank"; a.rel = "noopener"; }
   statusEl.textContent = title;
   for (const a of daysEl.children) a.classList.toggle("active", a.dataset.file === file);
 }
